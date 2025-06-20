@@ -63,13 +63,30 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-				// Custom finance colors
-				finance: {
-					blue: '#2563eb',
-					darkblue: '#1e40af',
-					gold: '#f59e0b',
-					lightgray: '#f8fafc',
-					darkgray: '#64748b'
+				// Material Design neutral colors
+				material: {
+					primary: '#6750a4',
+					'primary-container': '#eaddff',
+					'on-primary': '#ffffff',
+					'on-primary-container': '#21005d',
+					secondary: '#625b71',
+					'secondary-container': '#e8def8',
+					'on-secondary': '#ffffff',
+					'on-secondary-container': '#1d192b',
+					tertiary: '#7d5260',
+					'tertiary-container': '#ffd8e4',
+					'on-tertiary': '#ffffff',
+					'on-tertiary-container': '#31111d',
+					surface: '#fef7ff',
+					'surface-variant': '#e7e0ec',
+					'on-surface': '#1c1b1f',
+					'on-surface-variant': '#49454f',
+					outline: '#79747e',
+					'outline-variant': '#cab4d0',
+					error: '#ba1a1a',
+					'error-container': '#ffdad6',
+					'on-error': '#ffffff',
+					'on-error-container': '#410e0b'
 				}
 			},
 			borderRadius: {
@@ -131,6 +148,9 @@ export default {
 			backgroundImage: {
 				'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
 				'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+			},
+			fontFamily: {
+				'sans': ['Roboto', 'ui-sans-serif', 'system-ui'],
 			}
 		}
 	},
