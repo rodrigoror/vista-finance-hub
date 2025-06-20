@@ -56,7 +56,7 @@ const RecentContacts = () => {
         <div className="space-y-4">
           {recentContacts.map((contact, index) => (
             <div key={index} className="flex items-start space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-              <div className="w-2 h-2 bg-finance-blue rounded-full mt-2"></div>
+              <div className="w-2 h-2 bg-blue-600 rounded-full mt-2"></div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-gray-900 truncate">
                   {contact.client}

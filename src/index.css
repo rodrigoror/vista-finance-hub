@@ -48,6 +48,10 @@
     --sidebar-accent-foreground: 29 25 43;
     --sidebar-border: 202 180 208;
     --sidebar-ring: 103 80 164;
+
+    /* Finance app specific colors */
+    --finance-blue: 37 99 235;
+    --finance-darkblue: 29 78 216;
   }
 
   .dark {
@@ -92,15 +96,15 @@
 
 @layer components {
   .material-card {
-    @apply bg-white/95 backdrop-blur-sm border border-material-outline-variant rounded-xl shadow-sm;
+    @apply bg-white/95 backdrop-blur-sm border border-gray-200 rounded-xl shadow-sm;
   }
   
   .material-button {
-    @apply bg-material-primary text-material-on-primary hover:bg-material-primary/90 rounded-full px-6 py-3 font-medium transition-all duration-200 elevation-2;
+    @apply bg-blue-600 text-white hover:bg-blue-700 rounded-full px-6 py-3 font-medium transition-all duration-200 elevation-2;
   }
   
   .material-button-outlined {
-    @apply border border-material-outline text-material-primary bg-transparent hover:bg-material-primary/10 rounded-full px-6 py-3 font-medium transition-all duration-200;
+    @apply border border-gray-300 text-blue-600 bg-transparent hover:bg-blue-50 rounded-full px-6 py-3 font-medium transition-all duration-200;
   }
   
   .elevation-1 {
@@ -120,7 +124,7 @@
   }
   
   .gradient-text {
-    @apply bg-gradient-to-r from-material-primary to-material-tertiary bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent;
   }
   
   .section-padding {

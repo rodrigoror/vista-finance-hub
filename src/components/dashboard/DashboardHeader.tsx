@@ -11,11 +11,11 @@ const DashboardHeader = () => {
           <p className="text-gray-600">Visão geral dos principais indicadores</p>
         </div>
         <div className="flex items-center space-x-3">
-          <Button variant="outline" className="border-finance-blue text-finance-blue">
+          <Button variant="outline" className="border-blue-600 text-blue-600">
             <Calendar className="h-4 w-4 mr-2" />
             Relatório Mensal
           </Button>
-          <Button className="bg-finance-blue hover:bg-finance-darkblue">
+          <Button className="bg-blue-600 hover:bg-blue-700">
             <Globe className="h-4 w-4 mr-2" />
             Novo Cliente
           </Button>
