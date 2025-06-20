@@ -11,7 +11,6 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { CreateClientData } from '@/types/client';
-import { useLanguage } from '@/contexts/LanguageContext';
 
 interface CreateClientModalProps {
   open: boolean;
@@ -20,7 +19,6 @@ interface CreateClientModalProps {
 }
 
 export const CreateClientModal = ({ open, onOpenChange, onSubmit }: CreateClientModalProps) => {
-  const { t } = useLanguage();
   const [formData, setFormData] = useState<CreateClientData>({
     name: '',
     billing: 0,
@@ -71,55 +69,52 @@ export const CreateClientModal = ({ open, onOpenChange, onSubmit }: CreateClient
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md material-card">
+      <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-material-on-surface">{t('createClient.title')}</DialogTitle>
-          <DialogDescription className="text-material-on-surface-variant">
-            {t('createClient.subtitle')}
+          <DialogTitle>Novo Cliente</DialogTitle>
+          <DialogDescription>
+            Preencha os dados do novo cliente
           </DialogDescription>
         </DialogHeader>
         
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="name" className="text-material-on-surface">{t('createClient.name')}</Label>
+            <Label htmlFor="name">Nome</Label>
             <Input
               id="name"
               value={formData.name}
               onChange={(e) => handleInputChange('name', e.target.value)}
-              placeholder={t('createClient.namePlaceholder')}
+              placeholder="Digite o nome do cliente"
               required
-              className="border-material-outline focus:border-material-primary"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="email" className="text-material-on-surface">{t('createClient.email')}</Label>
+            <Label htmlFor="email">Email</Label>
             <Input
               id="email"
               type="email"
               value={formData.email}
               onChange={(e) => handleInputChange('email', e.target.value)}
-              placeholder={t('createClient.emailPlaceholder')}
+              placeholder="Digite o email do cliente"
               required
-              className="border-material-outline focus:border-material-primary"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="phone" className="text-material-on-surface">{t('createClient.phone')}</Label>
+            <Label htmlFor="phone">Telefone</Label>
             <Input
               id="phone"
               value={formData.phone}
               onChange={(e) => handleInputChange('phone', e.target.value)}
-              placeholder={t('createClient.phonePlaceholder')}
+              placeholder="Digite o telefone do cliente"
               required
-              className="border-material-outline focus:border-material-primary"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="billing" className="text-material-on-surface">{t('createClient.billing')}</Label>
+              <Label htmlFor="billing">Faturamento (R$)</Label>
               <Input
                 id="billing"
                 type="number"
@@ -129,12 +124,11 @@ export const CreateClientModal = ({ open, onOpenChange, onSubmit }: CreateClient
                 min="0"
                 step="0.01"
                 required
-                className="border-material-outline focus:border-material-primary"
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="portfolioPosition" className="text-material-on-surface">{t('createClient.portfolioPosition')}</Label>
+              <Label htmlFor="portfolioPosition">Posição da Carteira (R$)</Label>
               <Input
                 id="portfolioPosition"
                 type="number"
@@ -144,16 +138,15 @@ export const CreateClientModal = ({ open, onOpenChange, onSubmit }: CreateClient
                 min="0"
                 step="0.01"
                 required
-                className="border-material-outline focus:border-material-primary"
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label className="text-material-on-surface">{t('createClient.productsPurchased')}</Label>
+            <Label>Produtos Comprados</Label>
             <div className="grid grid-cols-3 gap-2">
               <div>
-                <Label htmlFor="etf" className="text-sm text-material-on-surface-variant">ETF</Label>
+                <Label htmlFor="etf" className="text-sm">ETF</Label>
                 <Input
                   id="etf"
                   type="number"
@@ -161,11 +154,10 @@ export const CreateClientModal = ({ open, onOpenChange, onSubmit }: CreateClient
                   onChange={(e) => handleInputChange('products.etf', e.target.value)}
                   placeholder="0"
                   min="0"
-                  className="border-material-outline focus:border-material-primary"
                 />
               </div>
               <div>
-                <Label htmlFor="reits" className="text-sm text-material-on-surface-variant">REITs</Label>
+                <Label htmlFor="reits" className="text-sm">REITs</Label>
                 <Input
                   id="reits"
                   type="number"
@@ -173,11 +165,10 @@ export const CreateClientModal = ({ open, onOpenChange, onSubmit }: CreateClient
                   onChange={(e) => handleInputChange('products.reits', e.target.value)}
                   placeholder="0"
                   min="0"
-                  className="border-material-outline focus:border-material-primary"
                 />
               </div>
               <div>
-                <Label htmlFor="stocks" className="text-sm text-material-on-surface-variant">Stocks</Label>
+                <Label htmlFor="stocks" className="text-sm">Stocks</Label>
                 <Input
                   id="stocks"
                   type="number"
@@ -185,18 +176,17 @@ export const CreateClientModal = ({ open, onOpenChange, onSubmit }: CreateClient
                   onChange={(e) => handleInputChange('products.stocks', e.target.value)}
                   placeholder="0"
                   min="0"
-                  className="border-material-outline focus:border-material-primary"
                 />
               </div>
             </div>
           </div>
 
           <div className="flex justify-end space-x-2 mt-6">
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)} className="material-button-outlined">
-              {t('createClient.cancel')}
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+              Cancelar
             </Button>
-            <Button type="submit" className="material-button">
-              {t('createClient.create')}
+            <Button type="submit" className="bg-finance-blue hover:bg-finance-darkblue">
+              Criar Cliente
             </Button>
           </div>
         </form>

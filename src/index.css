@@ -3,85 +3,78 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Import Roboto font for Material Design */
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
-
-/* Material Design CSS Variables */
+/* Custom CSS for finance system */
 
 @layer base {
   :root {
-    --background: 254 247 255; /* material surface */
-    --foreground: 28 27 31; /* material on-surface */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
 
-    --card: 254 247 255; /* material surface */
-    --card-foreground: 28 27 31; /* material on-surface */
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
 
-    --popover: 254 247 255; /* material surface */
-    --popover-foreground: 28 27 31; /* material on-surface */
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 103 80 164; /* material primary */
-    --primary-foreground: 255 255 255; /* material on-primary */
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
 
-    --secondary: 98 91 113; /* material secondary */
-    --secondary-foreground: 255 255 255; /* material on-secondary */
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
 
-    --muted: 231 224 236; /* material surface-variant */
-    --muted-foreground: 73 69 79; /* material on-surface-variant */
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
 
-    --accent: 232 222 248; /* material secondary-container */
-    --accent-foreground: 29 25 43; /* material on-secondary-container */
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
 
-    --destructive: 186 26 26; /* material error */
-    --destructive-foreground: 255 255 255; /* material on-error */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
 
-    --border: 202 180 208; /* material outline-variant */
-    --input: 231 224 236; /* material surface-variant */
-    --ring: 103 80 164; /* material primary */
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
 
-    --radius: 12px; /* Material Design corner radius */
+    --radius: 0.75rem;
 
-    --sidebar-background: 254 247 255;
-    --sidebar-foreground: 28 27 31;
-    --sidebar-primary: 103 80 164;
-    --sidebar-primary-foreground: 255 255 255;
-    --sidebar-accent: 232 222 248;
-    --sidebar-accent-foreground: 29 25 43;
-    --sidebar-border: 202 180 208;
-    --sidebar-ring: 103 80 164;
-
-    /* Finance app specific colors */
-    --finance-blue: 37 99 235;
-    --finance-darkblue: 29 78 216;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 221.2 83.2% 53.3%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 221.2 83.2% 53.3%;
   }
 
   .dark {
-    --background: 16 14 19;
-    --foreground: 230 225 229;
-    --card: 16 14 19;
-    --card-foreground: 230 225 229;
-    --popover: 16 14 19;
-    --popover-foreground: 230 225 229;
-    --primary: 208 188 255;
-    --primary-foreground: 33 0 93;
-    --secondary: 196 183 213;
-    --secondary-foreground: 29 25 43;
-    --muted: 47 43 56;
-    --muted-foreground: 147 143 153;
-    --accent: 47 43 56;
-    --accent-foreground: 230 225 229;
-    --destructive: 255 180 171;
-    --destructive-foreground: 65 14 11;
-    --border: 47 43 56;
-    --input: 47 43 56;
-    --ring: 208 188 255;
-    --sidebar-background: 16 14 19;
-    --sidebar-foreground: 230 225 229;
-    --sidebar-primary: 208 188 255;
-    --sidebar-primary-foreground: 33 0 93;
-    --sidebar-accent: 47 43 56;
-    --sidebar-accent-foreground: 230 225 229;
-    --sidebar-border: 47 43 56;
-    --sidebar-ring: 208 188 255;
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 221.2 83.2% 53.3%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 221.2 83.2% 53.3%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 221.2 83.2% 53.3%;
   }
 }
 
@@ -95,28 +88,8 @@
 }
 
 @layer components {
-  .material-card {
-    @apply bg-white/95 backdrop-blur-sm border border-gray-200 rounded-xl shadow-sm;
-  }
-  
-  .material-button {
-    @apply bg-blue-600 text-white hover:bg-blue-700 rounded-full px-6 py-3 font-medium transition-all duration-200 elevation-2;
-  }
-  
-  .material-button-outlined {
-    @apply border border-gray-300 text-blue-600 bg-transparent hover:bg-blue-50 rounded-full px-6 py-3 font-medium transition-all duration-200;
-  }
-  
-  .elevation-1 {
-    box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.30);
-  }
-  
-  .elevation-2 {
-    box-shadow: 0px 2px 6px 2px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.30);
-  }
-  
-  .elevation-3 {
-    box-shadow: 0px 4px 8px 3px rgba(0, 0, 0, 0.15), 0px 1px 3px 0px rgba(0, 0, 0, 0.30);
+  .glass-effect {
+    @apply bg-white/80 backdrop-blur-sm border border-white/20;
   }
   
   .hover-lift {
@@ -124,7 +97,7 @@
   }
   
   .gradient-text {
-    @apply bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-finance-blue to-finance-gold bg-clip-text text-transparent;
   }
   
   .section-padding {
