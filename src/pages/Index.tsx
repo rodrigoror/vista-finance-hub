@@ -58,7 +58,7 @@ const Index = () => {
             <div className="animate-fade-in">
               <h1 className="text-4xl lg:text-6xl font-bold mb-6">
                 Gestão Financeira
-                <span className="gradient-text block">Interfinancional</span>
+                <span className="gradient-text block">Internacional</span>
               </h1>
               <p className="text-xl text-gray-600 mb-8 leading-relaxed">
                 Transforme sua empresa com soluções financeiras globais. 
