@@ -66,7 +66,7 @@ const Index = () => {
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link to="/contact">
-                  <Button size="lg" className="bg-finance-blue hover:bg-finance-darkblue text-white px-8 py-4 text-lg">
+                  <Button size="lg" className="px-8 py-4 text-lg text-gray-950 bg-blue-600 hover:bg-blue-500">
                     Fale Conosco
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
