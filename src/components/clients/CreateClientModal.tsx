@@ -24,12 +24,10 @@ export const CreateClientModal = ({ open, onOpenChange, onSubmit }: CreateClient
     email: '',
     phone: '',
     billing: 0,
-    portfolioPosition: 0,
-    products: {
-      etf: 0,
-      reits: 0,
-      stocks: 0,
-    },
+    portfolio_position: 0,
+    products_etf: 0,
+    products_reits: 0,
+    products_stocks: 0,
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -40,31 +38,18 @@ export const CreateClientModal = ({ open, onOpenChange, onSubmit }: CreateClient
       email: '',
       phone: '',
       billing: 0,
-      portfolioPosition: 0,
-      products: {
-        etf: 0,
-        reits: 0,
-        stocks: 0,
-      },
+      portfolio_position: 0,
+      products_etf: 0,
+      products_reits: 0,
+      products_stocks: 0,
     });
   };
 
-  const handleInputChange = (field: string, value: string | number) => {
-    if (field.startsWith('products.')) {
-      const productField = field.split('.')[1];
-      setFormData(prev => ({
-        ...prev,
-        products: {
-          ...prev.products,
-          [productField]: Number(value)
-        }
-      }));
-    } else {
-      setFormData(prev => ({
-        ...prev,
-        [field]: typeof value === 'string' ? value : Number(value)
-      }));
-    }
+  const handleInputChange = (field: keyof CreateClientData, value: string | number) => {
+    setFormData(prev => ({
+      ...prev,
+      [field]: typeof value === 'string' ? value : Number(value)
+    }));
   };
 
   return (
@@ -134,12 +119,12 @@ export const CreateClientModal = ({ open, onOpenChange, onSubmit }: CreateClient
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="portfolioPosition">Posição da Carteira (R$)</Label>
+              <Label htmlFor="portfolio_position">Posição da Carteira (R$)</Label>
               <Input
-                id="portfolioPosition"
+                id="portfolio_position"
                 type="number"
-                value={formData.portfolioPosition}
-                onChange={(e) => handleInputChange('portfolioPosition', e.target.value)}
+                value={formData.portfolio_position}
+                onChange={(e) => handleInputChange('portfolio_position', e.target.value)}
                 placeholder="0.00"
                 min="0"
                 step="0.01"
@@ -152,34 +137,34 @@ export const CreateClientModal = ({ open, onOpenChange, onSubmit }: CreateClient
             <Label>Produtos Comprados</Label>
             <div className="grid grid-cols-3 gap-2">
               <div>
-                <Label htmlFor="etf" className="text-sm">ETF</Label>
+                <Label htmlFor="products_etf" className="text-sm">ETF</Label>
                 <Input
-                  id="etf"
+                  id="products_etf"
                   type="number"
-                  value={formData.products.etf}
-                  onChange={(e) => handleInputChange('products.etf', e.target.value)}
+                  value={formData.products_etf}
+                  onChange={(e) => handleInputChange('products_etf', e.target.value)}
                   placeholder="0"
                   min="0"
                 />
               </div>
               <div>
-                <Label htmlFor="reits" className="text-sm">REITs</Label>
+                <Label htmlFor="products_reits" className="text-sm">REITs</Label>
                 <Input
-                  id="reits"
+                  id="products_reits"
                   type="number"
-                  value={formData.products.reits}
-                  onChange={(e) => handleInputChange('products.reits', e.target.value)}
+                  value={formData.products_reits}
+                  onChange={(e) => handleInputChange('products_reits', e.target.value)}
                   placeholder="0"
                   min="0"
                 />
               </div>
               <div>
-                <Label htmlFor="stocks" className="text-sm">Stocks</Label>
+                <Label htmlFor="products_stocks" className="text-sm">Stocks</Label>
                 <Input
-                  id="stocks"
+                  id="products_stocks"
                   type="number"
-                  value={formData.products.stocks}
-                  onChange={(e) => handleInputChange('products.stocks', e.target.value)}
+                  value={formData.products_stocks}
+                  onChange={(e) => handleInputChange('products_stocks', e.target.value)}
                   placeholder="0"
                   min="0"
                 />

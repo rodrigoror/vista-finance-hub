@@ -77,8 +77,8 @@ const Clients = () => {
     }).format(value);
   };
 
-  const getTotalProducts = (products: Client['products']) => {
-    return products.etf + products.reits + products.stocks;
+  const getTotalProducts = (client: Client) => {
+    return client.products_etf + client.products_reits + client.products_stocks;
   };
 
   if (loading) {
@@ -149,7 +149,7 @@ const Clients = () => {
                   <div className="ml-4">
                     <p className="text-sm font-medium text-gray-600">Patrimônio Total</p>
                     <p className="text-2xl font-bold text-gray-900">
-                      {formatCurrency(clients.reduce((sum, client) => sum + client.portfolioPosition, 0))}
+                      {formatCurrency(clients.reduce((sum, client) => sum + client.portfolio_position, 0))}
                     </p>
                   </div>
                 </div>
@@ -191,16 +191,16 @@ const Clients = () => {
                           </div>
                         </TableCell>
                         <TableCell>{formatCurrency(client.billing)}</TableCell>
-                        <TableCell>{formatCurrency(client.portfolioPosition)}</TableCell>
+                        <TableCell>{formatCurrency(client.portfolio_position)}</TableCell>
                         <TableCell>
                           <div className="space-y-1">
                             <div className="flex gap-2">
-                              <Badge variant="secondary">ETF: {client.products.etf}</Badge>
-                              <Badge variant="secondary">REITs: {client.products.reits}</Badge>
-                              <Badge variant="secondary">Stocks: {client.products.stocks}</Badge>
+                              <Badge variant="secondary">ETF: {client.products_etf}</Badge>
+                              <Badge variant="secondary">REITs: {client.products_reits}</Badge>
+                              <Badge variant="secondary">Stocks: {client.products_stocks}</Badge>
                             </div>
                             <div className="text-sm text-gray-500">
-                              Total: {getTotalProducts(client.products)} produtos
+                              Total: {getTotalProducts(client)} produtos
                             </div>
                           </div>
                         </TableCell>

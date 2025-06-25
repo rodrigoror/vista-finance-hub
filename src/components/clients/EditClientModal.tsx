@@ -25,12 +25,10 @@ export const EditClientModal = ({ open, onOpenChange, onSubmit, client }: EditCl
     email: '',
     phone: '',
     billing: 0,
-    portfolioPosition: 0,
-    products: {
-      etf: 0,
-      reits: 0,
-      stocks: 0,
-    },
+    portfolio_position: 0,
+    products_etf: 0,
+    products_reits: 0,
+    products_stocks: 0,
   });
 
   useEffect(() => {
@@ -40,8 +38,10 @@ export const EditClientModal = ({ open, onOpenChange, onSubmit, client }: EditCl
         email: client.email,
         phone: client.phone,
         billing: client.billing,
-        portfolioPosition: client.portfolioPosition,
-        products: client.products,
+        portfolio_position: client.portfolio_position,
+        products_etf: client.products_etf,
+        products_reits: client.products_reits,
+        products_stocks: client.products_stocks,
       });
     }
   }, [client]);
@@ -52,21 +52,10 @@ export const EditClientModal = ({ open, onOpenChange, onSubmit, client }: EditCl
   };
 
   const handleInputChange = (field: string, value: string | number) => {
-    if (field.startsWith('products.')) {
-      const productField = field.split('.')[1];
-      setFormData(prev => ({
-        ...prev,
-        products: {
-          ...prev.products,
-          [productField]: Number(value)
-        }
-      }));
-    } else {
-      setFormData(prev => ({
-        ...prev,
-        [field]: typeof value === 'string' ? value : Number(value)
-      }));
-    }
+    setFormData(prev => ({
+      ...prev,
+      [field]: typeof value === 'string' ? value : Number(value)
+    }));
   };
 
   return (
@@ -136,12 +125,12 @@ export const EditClientModal = ({ open, onOpenChange, onSubmit, client }: EditCl
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="edit-portfolioPosition">Posição da Carteira (R$)</Label>
+              <Label htmlFor="edit-portfolio_position">Posição da Carteira (R$)</Label>
               <Input
-                id="edit-portfolioPosition"
+                id="edit-portfolio_position"
                 type="number"
-                value={formData.portfolioPosition}
-                onChange={(e) => handleInputChange('portfolioPosition', e.target.value)}
+                value={formData.portfolio_position}
+                onChange={(e) => handleInputChange('portfolio_position', e.target.value)}
                 placeholder="0.00"
                 min="0"
                 step="0.01"
@@ -154,34 +143,34 @@ export const EditClientModal = ({ open, onOpenChange, onSubmit, client }: EditCl
             <Label>Produtos Comprados</Label>
             <div className="grid grid-cols-3 gap-2">
               <div>
-                <Label htmlFor="edit-etf" className="text-sm">ETF</Label>
+                <Label htmlFor="edit-products_etf" className="text-sm">ETF</Label>
                 <Input
-                  id="edit-etf"
+                  id="edit-products_etf"
                   type="number"
-                  value={formData.products.etf}
-                  onChange={(e) => handleInputChange('products.etf', e.target.value)}
+                  value={formData.products_etf}
+                  onChange={(e) => handleInputChange('products_etf', e.target.value)}
                   placeholder="0"
                   min="0"
                 />
               </div>
               <div>
-                <Label htmlFor="edit-reits" className="text-sm">REITs</Label>
+                <Label htmlFor="edit-products_reits" className="text-sm">REITs</Label>
                 <Input
-                  id="edit-reits"
+                  id="edit-products_reits"
                   type="number"
-                  value={formData.products.reits}
-                  onChange={(e) => handleInputChange('products.reits', e.target.value)}
+                  value={formData.products_reits}
+                  onChange={(e) => handleInputChange('products_reits', e.target.value)}
                   placeholder="0"
                   min="0"
                 />
               </div>
               <div>
-                <Label htmlFor="edit-stocks" className="text-sm">Stocks</Label>
+                <Label htmlFor="edit-products_stocks" className="text-sm">Stocks</Label>
                 <Input
-                  id="edit-stocks"
+                  id="edit-products_stocks"
                   type="number"
-                  value={formData.products.stocks}
-                  onChange={(e) => handleInputChange('products.stocks', e.target.value)}
+                  value={formData.products_stocks}
+                  onChange={(e) => handleInputChange('products_stocks', e.target.value)}
                   placeholder="0"
                   min="0"
                 />

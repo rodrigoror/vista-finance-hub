@@ -27,23 +27,7 @@ export const useClients = () => {
         return;
       }
 
-      // Transform the data to match our Client interface
-      const transformedClients: Client[] = (data || []).map(client => ({
-        id: client.id,
-        name: client.name,
-        email: client.email,
-        phone: client.phone,
-        billing: client.billing,
-        portfolioPosition: client.portfolio_position,
-        products: {
-          etf: client.products_etf,
-          reits: client.products_reits,
-          stocks: client.products_stocks,
-        },
-        createdAt: client.created_at,
-      }));
-
-      setClients(transformedClients);
+      setClients(data || []);
     } catch (error) {
       console.error('Error in fetchClients:', error);
       toast({
@@ -60,16 +44,7 @@ export const useClients = () => {
     try {
       const { data, error } = await supabase
         .from('clients')
-        .insert([{
-          name: clientData.name,
-          email: clientData.email,
-          phone: clientData.phone,
-          billing: clientData.billing,
-          portfolio_position: clientData.portfolioPosition,
-          products_etf: clientData.products.etf,
-          products_reits: clientData.products.reits,
-          products_stocks: clientData.products.stocks,
-        }])
+        .insert([clientData])
         .select()
         .single();
 
@@ -83,23 +58,7 @@ export const useClients = () => {
         return false;
       }
 
-      // Transform and add the new client to the state
-      const newClient: Client = {
-        id: data.id,
-        name: data.name,
-        email: data.email,
-        phone: data.phone,
-        billing: data.billing,
-        portfolioPosition: data.portfolio_position,
-        products: {
-          etf: data.products_etf,
-          reits: data.products_reits,
-          stocks: data.products_stocks,
-        },
-        createdAt: data.created_at,
-      };
-
-      setClients(prev => [newClient, ...prev]);
+      setClients(prev => [data, ...prev]);
       
       toast({
         title: "Cliente criado",
@@ -120,20 +79,9 @@ export const useClients = () => {
 
   const updateClient = async (clientId: string, clientData: UpdateClientData) => {
     try {
-      const updateData: any = {};
-      
-      if (clientData.name !== undefined) updateData.name = clientData.name;
-      if (clientData.email !== undefined) updateData.email = clientData.email;
-      if (clientData.phone !== undefined) updateData.phone = clientData.phone;
-      if (clientData.billing !== undefined) updateData.billing = clientData.billing;
-      if (clientData.portfolioPosition !== undefined) updateData.portfolio_position = clientData.portfolioPosition;
-      if (clientData.products?.etf !== undefined) updateData.products_etf = clientData.products.etf;
-      if (clientData.products?.reits !== undefined) updateData.products_reits = clientData.products.reits;
-      if (clientData.products?.stocks !== undefined) updateData.products_stocks = clientData.products.stocks;
-
       const { data, error } = await supabase
         .from('clients')
-        .update(updateData)
+        .update(clientData)
         .eq('id', clientId)
         .select()
         .single();
@@ -148,24 +96,8 @@ export const useClients = () => {
         return false;
       }
 
-      // Update the client in the state
       setClients(prev => prev.map(client => 
-        client.id === clientId 
-          ? {
-              id: data.id,
-              name: data.name,
-              email: data.email,
-              phone: data.phone,
-              billing: data.billing,
-              portfolioPosition: data.portfolio_position,
-              products: {
-                etf: data.products_etf,
-                reits: data.products_reits,
-                stocks: data.products_stocks,
-              },
-              createdAt: data.created_at,
-            }
-          : client
+        client.id === clientId ? data : client
       ));
 
       toast({
@@ -202,7 +134,6 @@ export const useClients = () => {
         return false;
       }
 
-      // Remove the client from the state
       setClients(prev => prev.filter(client => client.id !== clientId));
       
       toast({
