@@ -80,7 +80,7 @@ const Index = () => {
             </div>
             <div className="animate-float">
               <div className="relative">
-                <div className="w-full h-96 bg-gradient-to-r from-finance-blue to-finance-gold rounded-2xl shadow-2xl flex items-center justify-center">
+                <div className="w-full h-95 bg-gradient-to-r from-finance-blue to-finance-gold rounded-2xl shadow-2xl flex items-center justify-center">
                   <BarChart3 className="h-32 w-32 text-white" />
                 </div>
                 <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-finance-gold rounded-full flex items-center justify-center shadow-lg">
