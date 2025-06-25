@@ -1,72 +1,54 @@
-
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Link } from 'react-router-dom';
-import { 
-  TrendingUp, 
-  Globe, 
-  Shield, 
-  Users, 
-  ArrowRight, 
-  CheckCircle,
-  BarChart3,
-  Target,
-  Award
-} from 'lucide-react';
-
+import { TrendingUp, Globe, Shield, Users, ArrowRight, CheckCircle, BarChart3, Target, Award } from 'lucide-react';
 const Index = () => {
-  const features = [
-    {
-      icon: TrendingUp,
-      title: 'Assessoria Especializada',
-      description: 'Consultoria financeira personalizada para empresas que buscam crescimento internacional.'
-    },
-    {
-      icon: Globe,
-      title: 'Alcance Global',
-      description: 'Expertise em mercados internacionais com presença em múltiplos países.'
-    },
-    {
-      icon: Shield,
-      title: 'Segurança Garantida',
-      description: 'Proteção total de dados e conformidade com regulamentações internacionais.'
-    },
-    {
-      icon: Users,
-      title: 'Equipe Expert',
-      description: 'Profissionais qualificados com experiência em mercados globais.'
-    }
-  ];
-
-  const stats = [
-    { number: '500+', label: 'Empresas Atendidas' },
-    { number: '50+', label: 'Países de Atuação' },
-    { number: '$2B+', label: 'Patrimônio Gerenciado' },
-    { number: '15+', label: 'Anos de Experiência' }
-  ];
-
-  const testimonials = [
-    {
-      name: 'Maria Silva',
-      company: 'TechCorp Brasil',
-      text: 'A FinanceGlobal transformou nossa estratégia financeira internacional. Resultados excepcionais em apenas 6 meses.'
-    },
-    {
-      name: 'João Santos',
-      company: 'ExportMax Ltda',
-      text: 'Profissionalismo e expertise incomparáveis. Nossa expansão para novos mercados foi um sucesso completo.'
-    },
-    {
-      name: 'Ana Costa',
-      company: 'Global Industries',
-      text: 'Parceria estratégica que nos permitiu otimizar nossos investimentos e reduzir riscos significativamente.'
-    }
-  ];
-
-  return (
-    <div className="min-h-screen">
+  const features = [{
+    icon: TrendingUp,
+    title: 'Assessoria Especializada',
+    description: 'Consultoria financeira personalizada para empresas que buscam crescimento internacional.'
+  }, {
+    icon: Globe,
+    title: 'Alcance Global',
+    description: 'Expertise em mercados internacionais com presença em múltiplos países.'
+  }, {
+    icon: Shield,
+    title: 'Segurança Garantida',
+    description: 'Proteção total de dados e conformidade com regulamentações internacionais.'
+  }, {
+    icon: Users,
+    title: 'Equipe Expert',
+    description: 'Profissionais qualificados com experiência em mercados globais.'
+  }];
+  const stats = [{
+    number: '500+',
+    label: 'Empresas Atendidas'
+  }, {
+    number: '50+',
+    label: 'Países de Atuação'
+  }, {
+    number: '$2B+',
+    label: 'Patrimônio Gerenciado'
+  }, {
+    number: '15+',
+    label: 'Anos de Experiência'
+  }];
+  const testimonials = [{
+    name: 'Maria Silva',
+    company: 'TechCorp Brasil',
+    text: 'A FinanceGlobal transformou nossa estratégia financeira internacional. Resultados excepcionais em apenas 6 meses.'
+  }, {
+    name: 'João Santos',
+    company: 'ExportMax Ltda',
+    text: 'Profissionalismo e expertise incomparáveis. Nossa expansão para novos mercados foi um sucesso completo.'
+  }, {
+    name: 'Ana Costa',
+    company: 'Global Industries',
+    text: 'Parceria estratégica que nos permitiu otimizar nossos investimentos e reduzir riscos significativamente.'
+  }];
+  return <div className="min-h-screen">
       <Header />
       
       {/* Hero Section */}
@@ -76,7 +58,7 @@ const Index = () => {
             <div className="animate-fade-in">
               <h1 className="text-4xl lg:text-6xl font-bold mb-6">
                 Gestão Financeira
-                <span className="gradient-text block">Internacional</span>
+                <span className="gradient-text block">Interfinancional</span>
               </h1>
               <p className="text-xl text-gray-600 mb-8 leading-relaxed">
                 Transforme sua empresa com soluções financeiras globais. 
@@ -117,12 +99,12 @@ const Index = () => {
       <section className="py-16 bg-finance-blue">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
+            {stats.map((stat, index) => <div key={index} className="text-center animate-fade-in" style={{
+            animationDelay: `${index * 0.1}s`
+          }}>
                 <div className="text-3xl lg:text-4xl font-bold text-white mb-2">{stat.number}</div>
                 <div className="text-blue-100">{stat.label}</div>
-              </div>
-            ))}
+              </div>)}
           </div>
         </div>
       </section>
@@ -140,8 +122,7 @@ const Index = () => {
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {features.map((feature, index) => (
-              <Card key={index} className="hover-lift border-0 shadow-lg">
+            {features.map((feature, index) => <Card key={index} className="hover-lift border-0 shadow-lg">
                 <CardContent className="p-6 text-center">
                   <div className="inline-flex items-center justify-center w-16 h-16 bg-finance-blue rounded-full mb-4">
                     <feature.icon className="h-8 w-8 text-white" />
@@ -149,8 +130,7 @@ const Index = () => {
                   <h3 className="text-xl font-semibold mb-3">{feature.title}</h3>
                   <p className="text-gray-600">{feature.description}</p>
                 </CardContent>
-              </Card>
-            ))}
+              </Card>)}
           </div>
         </div>
       </section>
@@ -256,14 +236,11 @@ const Index = () => {
             <p className="text-xl text-gray-600">Depoimentos reais de empresas que transformaram seus negócios</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} className="hover-lift">
+            {testimonials.map((testimonial, index) => <Card key={index} className="hover-lift">
                 <CardContent className="p-6">
                   <div className="mb-4">
                     <div className="flex text-finance-gold mb-2">
-                      {[...Array(5)].map((_, i) => (
-                        <span key={i}>★</span>
-                      ))}
+                      {[...Array(5)].map((_, i) => <span key={i}>★</span>)}
                     </div>
                     <p className="text-gray-600 italic">"{testimonial.text}"</p>
                   </div>
@@ -272,8 +249,7 @@ const Index = () => {
                     <p className="text-sm text-gray-600">{testimonial.company}</p>
                   </div>
                 </CardContent>
-              </Card>
-            ))}
+              </Card>)}
           </div>
         </div>
       </section>
@@ -304,8 +280,6 @@ const Index = () => {
       </section>
 
       <Footer />
-    </div>
-  );
+    </div>;
 };
-
 export default Index;
