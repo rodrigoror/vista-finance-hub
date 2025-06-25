@@ -9,7 +9,48 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      [_ in never]: never
+      clients: {
+        Row: {
+          billing: number
+          created_at: string
+          email: string
+          id: string
+          name: string
+          phone: string
+          portfolio_position: number
+          products_etf: number
+          products_reits: number
+          products_stocks: number
+          updated_at: string
+        }
+        Insert: {
+          billing?: number
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+          phone: string
+          portfolio_position?: number
+          products_etf?: number
+          products_reits?: number
+          products_stocks?: number
+          updated_at?: string
+        }
+        Update: {
+          billing?: number
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          phone?: string
+          portfolio_position?: number
+          products_etf?: number
+          products_reits?: number
+          products_stocks?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

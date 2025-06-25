@@ -21,6 +21,8 @@ interface CreateClientModalProps {
 export const CreateClientModal = ({ open, onOpenChange, onSubmit }: CreateClientModalProps) => {
   const [formData, setFormData] = useState<CreateClientData>({
     name: '',
+    email: '',
+    phone: '',
     billing: 0,
     portfolioPosition: 0,
     products: {
@@ -28,8 +30,6 @@ export const CreateClientModal = ({ open, onOpenChange, onSubmit }: CreateClient
       reits: 0,
       stocks: 0,
     },
-    email: '',
-    phone: '',
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -37,6 +37,8 @@ export const CreateClientModal = ({ open, onOpenChange, onSubmit }: CreateClient
     onSubmit(formData);
     setFormData({
       name: '',
+      email: '',
+      phone: '',
       billing: 0,
       portfolioPosition: 0,
       products: {
@@ -44,8 +46,6 @@ export const CreateClientModal = ({ open, onOpenChange, onSubmit }: CreateClient
         reits: 0,
         stocks: 0,
       },
-      email: '',
-      phone: '',
     });
   };
 
@@ -69,7 +69,7 @@ export const CreateClientModal = ({ open, onOpenChange, onSubmit }: CreateClient
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Novo Cliente</DialogTitle>
           <DialogDescription>
@@ -86,6 +86,8 @@ export const CreateClientModal = ({ open, onOpenChange, onSubmit }: CreateClient
               onChange={(e) => handleInputChange('name', e.target.value)}
               placeholder="Digite o nome do cliente"
               required
+              minLength={2}
+              maxLength={100}
             />
           </div>
 
@@ -98,6 +100,8 @@ export const CreateClientModal = ({ open, onOpenChange, onSubmit }: CreateClient
               onChange={(e) => handleInputChange('email', e.target.value)}
               placeholder="Digite o email do cliente"
               required
+              minLength={5}
+              maxLength={255}
             />
           </div>
 
@@ -109,6 +113,8 @@ export const CreateClientModal = ({ open, onOpenChange, onSubmit }: CreateClient
               onChange={(e) => handleInputChange('phone', e.target.value)}
               placeholder="Digite o telefone do cliente"
               required
+              minLength={10}
+              maxLength={20}
             />
           </div>
 

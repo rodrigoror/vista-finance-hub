@@ -19,93 +19,44 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
-import { Plus, Edit, Trash2, Users } from 'lucide-react';
+import { Plus, Edit, Trash2, Users, Loader2 } from 'lucide-react';
 import { Client } from '@/types/client';
 import { CreateClientModal } from '@/components/clients/CreateClientModal';
 import { EditClientModal } from '@/components/clients/EditClientModal';
-import { useToast } from '@/hooks/use-toast';
+import { useClients } from '@/hooks/useClients';
 
 const Clients = () => {
-  const { toast } = useToast();
-  const [clients, setClients] = useState<Client[]>([
-    {
-      id: '1',
-      name: 'João Silva',
-      billing: 250000,
-      portfolioPosition: 1250000,
-      products: { etf: 15, reits: 8, stocks: 32 },
-      email: 'joao@email.com',
-      phone: '+55 11 99999-9999',
-      createdAt: '2024-01-15'
-    },
-    {
-      id: '2',
-      name: 'Maria Santos',
-      billing: 180000,
-      portfolioPosition: 890000,
-      products: { etf: 12, reits: 5, stocks: 28 },
-      email: 'maria@email.com',
-      phone: '+55 11 88888-8888',
-      createdAt: '2024-02-20'
-    },
-    {
-      id: '3',
-      name: 'Carlos Oliveira',
-      billing: 320000,
-      portfolioPosition: 1650000,
-      products: { etf: 20, reits: 12, stocks: 45 },
-      email: 'carlos@email.com',
-      phone: '+55 11 77777-7777',
-      createdAt: '2024-03-10'
-    }
-  ]);
-
+  const { clients, loading, createClient, updateClient, deleteClient } = useClients();
   const [selectedClient, setSelectedClient] = useState<Client | null>(null);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [clientToDelete, setClientToDelete] = useState<Client | null>(null);
 
-  const handleCreateClient = (clientData: any) => {
-    const newClient: Client = {
-      id: Date.now().toString(),
-      ...clientData,
-      createdAt: new Date().toISOString().split('T')[0]
-    };
-    setClients([...clients, newClient]);
-    setShowCreateModal(false);
-    toast({
-      title: "Cliente criado",
-      description: "O cliente foi criado com sucesso.",
-    });
-  };
-
-  const handleEditClient = (clientData: any) => {
-    if (selectedClient) {
-      setClients(clients.map(client => 
-        client.id === selectedClient.id 
-          ? { ...client, ...clientData }
-          : client
-      ));
-      setShowEditModal(false);
-      setSelectedClient(null);
-      toast({
-        title: "Cliente atualizado",
-        description: "As informações do cliente foram atualizadas com sucesso.",
-      });
+  const handleCreateClient = async (clientData: any) => {
+    const success = await createClient(clientData);
+    if (success) {
+      setShowCreateModal(false);
     }
   };
 
-  const handleDeleteClient = () => {
+  const handleEditClient = async (clientData: any) => {
+    if (selectedClient) {
+      const success = await updateClient(selectedClient.id, clientData);
+      if (success) {
+        setShowEditModal(false);
+        setSelectedClient(null);
+      }
+    }
+  };
+
+  const handleDeleteClient = async () => {
     if (clientToDelete) {
-      setClients(clients.filter(client => client.id !== clientToDelete.id));
-      setShowDeleteDialog(false);
-      setClientToDelete(null);
-      toast({
-        title: "Cliente deletado",
-        description: "O cliente foi removido com sucesso.",
-        variant: "destructive",
-      });
+      const success = await deleteClient(clientToDelete.id);
+      if (success) {
+        setShowDeleteDialog(false);
+        setClientToDelete(null);
+      }
     }
   };
 
@@ -129,6 +80,20 @@ const Clients = () => {
   const getTotalProducts = (products: Client['products']) => {
     return products.etf + products.reits + products.stocks;
   };
+
+  if (loading) {
+    return (
+      <div className="flex h-screen bg-gray-50">
+        <Sidebar />
+        <main className="flex-1 flex items-center justify-center">
+          <div className="flex items-center space-x-2">
+            <Loader2 className="h-6 w-6 animate-spin" />
+            <span>Carregando clientes...</span>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="flex h-screen bg-gray-50">
@@ -198,63 +163,70 @@ const Clients = () => {
               <CardTitle>Lista de Clientes</CardTitle>
             </CardHeader>
             <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>ID</TableHead>
-                    <TableHead>Nome</TableHead>
-                    <TableHead>Faturamento</TableHead>
-                    <TableHead>Posição da Carteira</TableHead>
-                    <TableHead>Produtos</TableHead>
-                    <TableHead>Ações</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {clients.map((client) => (
-                    <TableRow key={client.id}>
-                      <TableCell className="font-medium">#{client.id}</TableCell>
-                      <TableCell>
-                        <div>
-                          <div className="font-medium">{client.name}</div>
-                          <div className="text-sm text-gray-500">{client.email}</div>
-                        </div>
-                      </TableCell>
-                      <TableCell>{formatCurrency(client.billing)}</TableCell>
-                      <TableCell>{formatCurrency(client.portfolioPosition)}</TableCell>
-                      <TableCell>
-                        <div className="space-y-1">
-                          <div className="flex gap-2">
-                            <Badge variant="secondary">ETF: {client.products.etf}</Badge>
-                            <Badge variant="secondary">REITs: {client.products.reits}</Badge>
-                            <Badge variant="secondary">Stocks: {client.products.stocks}</Badge>
-                          </div>
-                          <div className="text-sm text-gray-500">
-                            Total: {getTotalProducts(client.products)} produtos
-                          </div>
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex space-x-2">
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => openEditModal(client)}
-                          >
-                            <Edit className="h-4 w-4" />
-                          </Button>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => openDeleteDialog(client)}
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </Button>
-                        </div>
-                      </TableCell>
+              {clients.length === 0 ? (
+                <div className="text-center py-8">
+                  <Users className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                  <p className="text-gray-500">Nenhum cliente encontrado</p>
+                  <p className="text-sm text-gray-400">Clique em "Novo Cliente" para adicionar o primeiro cliente</p>
+                </div>
+              ) : (
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Nome</TableHead>
+                      <TableHead>Faturamento</TableHead>
+                      <TableHead>Posição da Carteira</TableHead>
+                      <TableHead>Produtos</TableHead>
+                      <TableHead>Ações</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+                  </TableHeader>
+                  <TableBody>
+                    {clients.map((client) => (
+                      <TableRow key={client.id}>
+                        <TableCell>
+                          <div>
+                            <div className="font-medium">{client.name}</div>
+                            <div className="text-sm text-gray-500">{client.email}</div>
+                            <div className="text-sm text-gray-500">{client.phone}</div>
+                          </div>
+                        </TableCell>
+                        <TableCell>{formatCurrency(client.billing)}</TableCell>
+                        <TableCell>{formatCurrency(client.portfolioPosition)}</TableCell>
+                        <TableCell>
+                          <div className="space-y-1">
+                            <div className="flex gap-2">
+                              <Badge variant="secondary">ETF: {client.products.etf}</Badge>
+                              <Badge variant="secondary">REITs: {client.products.reits}</Badge>
+                              <Badge variant="secondary">Stocks: {client.products.stocks}</Badge>
+                            </div>
+                            <div className="text-sm text-gray-500">
+                              Total: {getTotalProducts(client.products)} produtos
+                            </div>
+                          </div>
+                        </TableCell>
+                        <TableCell>
+                          <div className="flex space-x-2">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => openEditModal(client)}
+                            >
+                              <Edit className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => openDeleteDialog(client)}
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              )}
             </CardContent>
           </Card>
 

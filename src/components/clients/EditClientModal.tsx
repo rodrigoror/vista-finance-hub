@@ -10,18 +10,20 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Client } from '@/types/client';
+import { Client, UpdateClientData } from '@/types/client';
 
 interface EditClientModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onSubmit: (data: Partial<Client>) => void;
+  onSubmit: (data: UpdateClientData) => void;
   client: Client;
 }
 
 export const EditClientModal = ({ open, onOpenChange, onSubmit, client }: EditClientModalProps) => {
   const [formData, setFormData] = useState({
     name: '',
+    email: '',
+    phone: '',
     billing: 0,
     portfolioPosition: 0,
     products: {
@@ -29,19 +31,17 @@ export const EditClientModal = ({ open, onOpenChange, onSubmit, client }: EditCl
       reits: 0,
       stocks: 0,
     },
-    email: '',
-    phone: '',
   });
 
   useEffect(() => {
     if (client) {
       setFormData({
         name: client.name,
+        email: client.email,
+        phone: client.phone,
         billing: client.billing,
         portfolioPosition: client.portfolioPosition,
         products: client.products,
-        email: client.email,
-        phone: client.phone,
       });
     }
   }, [client]);
@@ -71,7 +71,7 @@ export const EditClientModal = ({ open, onOpenChange, onSubmit, client }: EditCl
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Editar Cliente</DialogTitle>
           <DialogDescription>
@@ -88,6 +88,8 @@ export const EditClientModal = ({ open, onOpenChange, onSubmit, client }: EditCl
               onChange={(e) => handleInputChange('name', e.target.value)}
               placeholder="Digite o nome do cliente"
               required
+              minLength={2}
+              maxLength={100}
             />
           </div>
 
@@ -100,6 +102,8 @@ export const EditClientModal = ({ open, onOpenChange, onSubmit, client }: EditCl
               onChange={(e) => handleInputChange('email', e.target.value)}
               placeholder="Digite o email do cliente"
               required
+              minLength={5}
+              maxLength={255}
             />
           </div>
 
@@ -111,6 +115,8 @@ export const EditClientModal = ({ open, onOpenChange, onSubmit, client }: EditCl
               onChange={(e) => handleInputChange('phone', e.target.value)}
               placeholder="Digite o telefone do cliente"
               required
+              minLength={10}
+              maxLength={20}
             />
           </div>
 
