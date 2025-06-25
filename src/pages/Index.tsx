@@ -112,14 +112,11 @@ const Index = () => {
       {/* Features Section */}
       <section className="section-padding bg-white">
         <div className="container mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">
-              Por que escolher a <span className="gradient-text">FinanceGlobal</span>?
+          <div className="text-center mb-16 rounded">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4 text-center">
+              Por que escolher a <span className="gradient-text">Finance Global</span>?
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Oferecemos soluções financeiras completas e personalizadas para empresas 
-              que buscam crescimento sustentável em mercados internacionais.
-            </p>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">Soluções financeiras completas e personalizadas para empresas que buscam crescimento sustentável em mercados internacionais.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature, index) => <Card key={index} className="hover-lift border-0 shadow-lg">
