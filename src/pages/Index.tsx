@@ -72,7 +72,7 @@ const Index = () => {
                   </Button>
                 </Link>
                 <Link to="/services">
-                  <Button variant="outline" size="lg" className="px-8 py-4 text-lg border-finance-blue text-finance-blue hover:bg-finance-blue hover:text-white">
+                  <Button variant="outline" size="lg" className="py-4 text-lg border-finance-blue text-finance-blue hover:text-white bg-zinc-950 hover:bg-zinc-800 px-[28px]">
                     Nossos Serviços
                   </Button>
                 </Link>
